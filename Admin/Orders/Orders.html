@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gourmetify Orders Management</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f27c0d",
+              "background-light": "#ffffff",
+              "background-dark": "#1a1a1a", /* Ensuring dark mode doesn't break, though user asked for dominant white */
+              "surface-light": "#f9fafb",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for table if needed */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 flex items-center justify-between whitespace-nowrap border-b border-slate-100 bg-white/95 backdrop-blur-sm px-6 py-4 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">restaurant_menu</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Gourmetify</h2>
+</div>
+<div class="hidden md:flex relative group min-w-[320px]">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full rounded-lg border-0 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 dark:bg-slate-800 dark:ring-slate-700 dark:text-white transition-all hover:bg-slate-100 dark:hover:bg-slate-700/50" placeholder="Search orders, customers, or items..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-400 hover:text-primary transition-colors rounded-full hover:bg-primary/5">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 rounded-full bg-red-500 border-2 border-white dark:border-background-dark"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-100 dark:border-slate-800">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Admin User</p>
+<p class="text-xs text-slate-500">Super Admin</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-white shadow-sm ring-1 ring-slate-100 dark:ring-slate-700 cursor-pointer hover:ring-primary transition-all" data-alt="User profile picture showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBW4TZv5lQDaY4XtkOQ2gcBZY4xxfy9V6jcSvcPn1gHceyW3U2HEQnIcjFcy6zcXjWJ-ltEccefns1Lns8ZijmJ8oWHHFmiJtOJEpNwaMafrNrnpCCewO3psCri7oZIbFbUaW9F8mLUH4BOK30YJGRELNIcpyzdDn-RRxPFzdKzFyVHxrjfrp3ZHLhbqTXC2OCgeuHhqxxlBQEGOKilzonbE2MrVJB80azmki74m-Et3evmrifXioCFwJXamgVHtMqKgQZN8iyzdc");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 py-8 sm:px-6 lg:px-8 max-w-[1440px] mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+<div>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Orders Management</h1>
+<p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Overview of all current and past orders.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                    Export
+                </button>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    New Order
+                </button>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
+<!-- Date Filter -->
+<div class="group">
+<label class="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">Filter by Date</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<input class="block w-full rounded-lg border-slate-200 py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white transition-colors" placeholder="Select date range" type="text"/>
+</div>
+</div>
+<!-- Payment Status Filter -->
+<div>
+<label class="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">Payment Status</label>
+<div class="relative">
+<select class="block w-full appearance-none rounded-lg border-slate-200 bg-white py-2.5 pl-3 pr-10 text-sm focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+<option>All Payments</option>
+<option>Paid</option>
+<option>Pending</option>
+<option>Failed</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Order Status Filter -->
+<div>
+<label class="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">Order Status</label>
+<div class="relative">
+<select class="block w-full appearance-none rounded-lg border-slate-200 bg-white py-2.5 pl-3 pr-10 text-sm focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+<option>All Orders</option>
+<option>Preparing</option>
+<option>Ready</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Apply/Reset Buttons (Optional, or auto-apply) -->
+<div class="flex gap-2">
+<button class="flex-1 items-center justify-center rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors">
+                    Apply Filters
+                </button>
+</div>
+</div>
+<!-- Table Card -->
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[140px]" scope="col">Order ID</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[200px]" scope="col">Customer</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[160px]" scope="col">Phone</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[140px]" scope="col">Amount</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[160px]" scope="col">Payment</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[180px]" scope="col">Status</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[140px]" scope="col">Date</th>
+<th class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900 dark:text-white w-[100px] text-right" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700 bg-white dark:bg-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors group">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">#ORD-2451</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 bg-cover bg-center" data-alt="Avatar of Alice Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo05Xx5yCjqN7fOGeZkKWGIfOSMee8mDaCUNCpqvkeiC84oHZwiHyD3wexULF-sJUGXbMpxM-q6GmKoCKhfd0F5Sjaayfg3G2oCDftBXEu925-PMB-U9Db0pYbqrlMLYiduedKUu3QBa4zKj8FfCnnyqxz43nqcHIiPxT__XbwhkB55GM4ptRnnPPomTnKxdtPCAGRvRgfQvkhb2vYuke9MqUBzcdYHDmwufq5tv9sp22DxHnqBsVepIdfpj-1EoiCAIg05kBZwYs");'></div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Alice Johnson</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">555-0123</td>
+<td class="whitespace-nowrap px-6 py-4 font-bold text-primary">$45.50</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-900/20 dark:text-green-400">Paid</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="relative w-full max-w-[140px]">
+<select class="block w-full cursor-pointer appearance-none rounded-md border-0 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6 hover:bg-slate-100 transition-colors dark:bg-slate-700 dark:ring-slate-600 dark:text-slate-200">
+<option selected="">Preparing</option>
+<option>Ready</option>
+<option>Delivered</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">Oct 24, 2023</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<button class="rounded-lg border border-primary/30 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                    View
+                                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors group">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">#ORD-2452</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 bg-cover bg-center" data-alt="Avatar of Bob Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS8OPEetGXz200wGl7CfA1lm6KTJbfEepqoc1fB34ZI_tHL8hr9L9bJacVAZYO73TKAwAyKqgyhQ3DxeacC8rbr0IGrBX72kFu9K0x8gtBfIVfbcnGux1MK-olr0mOvDL_5ce5C8I8W5rsvDOumtin1ea9yULWBEY1LNSpf38YvoHrn9Muz4lPyGVQGSS5tFcnD50Us6ZdP-jzPsDsHm9ti--4ZwiAeJ0ZfjHZfFLHQlYzPUAIjtnFqgcY91HC4hS41q3yqtuVAvw");'></div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Bob Smith</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">555-0198</td>
+<td class="whitespace-nowrap px-6 py-4 font-bold text-primary">$22.00</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-orange-50 px-2 py-1 text-xs font-medium text-orange-700 ring-1 ring-inset ring-orange-600/20 dark:bg-orange-900/20 dark:text-orange-400">Pending</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="relative w-full max-w-[140px]">
+<select class="block w-full cursor-pointer appearance-none rounded-md border-0 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6 hover:bg-slate-100 transition-colors dark:bg-slate-700 dark:ring-slate-600 dark:text-slate-200">
+<option>Preparing</option>
+<option selected="">Received</option>
+<option>Delivered</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">Oct 24, 2023</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<button class="rounded-lg border border-primary/30 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                    View
+                                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors group">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">#ORD-2453</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 bg-cover bg-center" data-alt="Avatar of Charlie Davis" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUAOE14GjZNKt4OfuLZ5qwuvC1hhs5bbbr8Me9cLmw5_1rDE0U1GhYWVFsyWI7FSt7RpyajPeasR4sZYMch_WWzn3sPbnrLBgNeK41rEcmDuLTanL1QHzwVLSM8LcUDPp4R0w8e5O32EliaPQ5jLa3YJWvWtPNAff5AVMgPy_bM2B2D028wjrv-THIR06-soiyir333WJyMT35kRz7lxODo6-A00EhQynxzAMd1yjtMCdds7WAJWLD-kvE1-3MMTS61i3ito61YL4");'></div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Charlie Davis</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">555-2244</td>
+<td class="whitespace-nowrap px-6 py-4 font-bold text-primary">$88.90</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20 dark:bg-red-900/20 dark:text-red-400">Failed</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="relative w-full max-w-[140px]">
+<select class="block w-full cursor-pointer appearance-none rounded-md border-0 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6 hover:bg-slate-100 transition-colors dark:bg-slate-700 dark:ring-slate-600 dark:text-slate-200">
+<option>Preparing</option>
+<option>Received</option>
+<option selected="">Cancelled</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">Oct 23, 2023</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<button class="rounded-lg border border-primary/30 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                    View
+                                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors group">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">#ORD-2454</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 bg-cover bg-center" data-alt="Avatar of Dana Lee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUUmRvGjBDTho8SHx7OrzCriwXqwlKe80dAer7W3bGMKiV1_I6wBuKsKvWx0x_qZGsIXNXn2hzBudISMYz1K53tGn2-Z6Sh4y0anV7QgwfyeQkgsElOfgcpoy1d1k_43pNjtmSV5uWMsQxO01e-I9Cu3035ndEcvyLDmcVMakw5Ru4m3sXIHX0X3z6nZZmmOJwrp4q3cKHClwyhwAj7kFxdc39CnTe1wTGsOUqFqsTGRttBZdxJl9pR3mHVXZO7uSnNWvljYa1Zt0");'></div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Dana Lee</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">555-9988</td>
+<td class="whitespace-nowrap px-6 py-4 font-bold text-primary">$12.50</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-900/20 dark:text-green-400">Paid</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="relative w-full max-w-[140px]">
+<select class="block w-full cursor-pointer appearance-none rounded-md border-0 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6 hover:bg-slate-100 transition-colors dark:bg-slate-700 dark:ring-slate-600 dark:text-slate-200">
+<option>Preparing</option>
+<option selected="">Delivered</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">Oct 23, 2023</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<button class="rounded-lg border border-primary/30 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                    View
+                                </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors group">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">#ORD-2455</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 bg-cover bg-center" data-alt="Avatar of Evan Wright" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDesxwfWVc1-ZtYCIpecNtQwamNQ6QzqRpKN13Up8Yg3px8IuwoyulXrZKVPv_bVex5d82Nf0LTxJk0NHURaKvqlzTg0O594rwKC0g99qcEhY18cRYoEGGXGoWFh9kZRNp086olmmw_YnGt-6vGKDG2hiSJZ8CUbimYuXi_jMXCvCwsS3are0UC4yXBT_QrWAt4jB_oeqVxn6TNa7_sFN3r-EtO3dz_WSwjG6DLIO4nbf4KXvqCDu4s29iuzTRgtQ-80nUTwKW7-1E");'></div>
+<span class="font-medium text-slate-700 dark:text-slate-200">Evan Wright</span>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">555-7766</td>
+<td class="whitespace-nowrap px-6 py-4 font-bold text-primary">$34.00</td>
+<td class="whitespace-nowrap px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-900/20 dark:text-green-400">Paid</span>
+</td>
+<td class="whitespace-nowrap px-6 py-4">
+<div class="relative w-full max-w-[140px]">
+<select class="block w-full cursor-pointer appearance-none rounded-md border-0 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6 hover:bg-slate-100 transition-colors dark:bg-slate-700 dark:ring-slate-600 dark:text-slate-200">
+<option selected="">Ready</option>
+<option>Delivered</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</td>
+<td class="whitespace-nowrap px-6 py-4 text-slate-500 dark:text-slate-400">Oct 23, 2023</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<button class="rounded-lg border border-primary/30 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                    View
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-slate-200 bg-white px-6 py-4 dark:border-slate-700 dark:bg-slate-800">
+<div class="flex flex-1 justify-between sm:hidden">
+<button class="relative inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Previous</button>
+<button class="relative ml-3 inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Next</button>
+</div>
+<div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-400">
+                            Showing <span class="font-medium text-slate-900 dark:text-white">1</span> to <span class="font-medium text-slate-900 dark:text-white">5</span> of <span class="font-medium text-slate-900 dark:text-white">42</span> results
+                        </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="isolate inline-flex -space-x-px rounded-md shadow-sm">
+<button class="relative inline-flex items-center rounded-l-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 hover:text-primary transition-colors dark:ring-slate-700 dark:hover:bg-slate-700">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-current="page" class="relative z-10 inline-flex items-center bg-primary px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">1</button>
+<button class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-white dark:ring-slate-700 dark:hover:bg-slate-700">2</button>
+<button class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-white dark:ring-slate-700 dark:hover:bg-slate-700">3</button>
+<span class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 focus:outline-offset-0 dark:text-slate-400 dark:ring-slate-700">...</span>
+<button class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-white dark:ring-slate-700 dark:hover:bg-slate-700">8</button>
+<button class="relative inline-flex items-center rounded-r-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 hover:text-primary transition-colors dark:ring-slate-700 dark:hover:bg-slate-700">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

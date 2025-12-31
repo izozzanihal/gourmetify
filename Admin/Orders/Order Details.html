@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gourmetify Order Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b140d] dark:text-gray-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full border-b border-[#e5e7eb] dark:border-[#3f3830] bg-white dark:bg-[#2c241b] px-4 py-3 md:px-10">
+<div class="mx-auto flex max-w-7xl items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">restaurant_menu</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-[#1b140d] dark:text-white">Gourmetify</h2>
+</div>
+<!-- Search Bar (Hidden on mobile for cleaner look) -->
+<div class="hidden md:flex flex-col min-w-40 max-w-64 h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg bg-background-light dark:bg-[#382e25] border border-transparent focus-within:border-primary/50 transition-colors">
+<div class="flex items-center justify-center pl-3 text-primary/60">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm px-3 text-[#1b140d] dark:text-white placeholder:text-primary/40" placeholder="Search orders..."/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold text-primary" href="#">Orders</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Menu</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Customers</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-gray-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-primary rounded-full"></span>
+</button>
+<div class="size-9 rounded-full bg-gray-200 bg-center bg-cover border border-primary/20" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0xpQE-fEWtw-OZoGI_Y5anmLmvC1rYIGhQaYusY1uob_YJDBRzwO5XLQlUhB942iSDJ9UoAblRj6LCPvyAPl6ciLoXul7zaZw8dtJRbUwhPK6bs1gKYnBch1WyxGORe6PbHECIYUwwDoBpFfluRKH3qN5MM55E3_URLROOrv_0hipOrph0D0mUNuJmvrdI7_erM3V5QE_kaValZqTMpFLFmIvClgcftR5YoyguLJjJ3bvT76sJanoPhg4PXZtykhNHBYAuUZXaus");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 md:px-10 lg:py-10">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2 mb-6 text-sm">
+<a class="text-gray-500 hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-gray-400">/</span>
+<a class="text-gray-500 hover:text-primary transition-colors" href="#">Orders</a>
+<span class="text-gray-400">/</span>
+<span class="text-primary font-medium">Order #20492</span>
+</div>
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<h1 class="text-3xl md:text-4xl font-black text-[#1b140d] dark:text-white tracking-tight">Order #20492</h1>
+<span class="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary uppercase tracking-wider border border-primary/20">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                        Processing
+                    </span>
+</div>
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Placed on Oct 24, 2023 at 10:30 AM</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#2c241b] text-[#1b140d] dark:text-white hover:bg-gray-50 dark:hover:bg-[#382e25] transition-colors text-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    Print Invoice
+                </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary bg-white dark:bg-[#2c241b] text-primary hover:bg-primary/5 transition-colors text-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                    Edit Order
+                </button>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Order Items & Payment) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Order Items Card -->
+<section class="rounded-xl border border-gray-100 dark:border-[#3f3830] bg-white dark:bg-[#2c241b] shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-[#3f3830] flex justify-between items-center bg-gray-50/50 dark:bg-[#322a21]">
+<h3 class="text-lg font-bold text-[#1b140d] dark:text-white">Order Items</h3>
+<span class="text-xs font-medium text-gray-500">3 Items</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-white dark:bg-[#2c241b] text-gray-500 border-b border-gray-100 dark:border-[#3f3830]">
+<tr>
+<th class="px-6 py-3 font-medium">Product</th>
+<th class="px-6 py-3 font-medium text-right">Price</th>
+<th class="px-6 py-3 font-medium text-center">Quantity</th>
+<th class="px-6 py-3 font-medium text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-[#3f3830]">
+<!-- Item 1 -->
+<tr class="group hover:bg-gray-50/50 dark:hover:bg-[#322a21] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="size-12 shrink-0 overflow-hidden rounded-lg bg-gray-100 border border-gray-200 dark:border-[#3f3830]">
+<img alt="Truffle Oil Bottle" class="h-full w-full object-cover" data-alt="Bottle of premium truffle oil" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYH-8qRJXnY-1n6ACy4bOql-nac0b6f9tLShdVDV1feDy2JFC25Q3j2wn80zUmun_axglkHMPTz15uBEMFe1I_TeBmTJmpEywZONin-qAE9ueTx9_9y38hffnYFeVUdQanyLSQhGyZdVbPGVuu0VISwendSqxZErohR0drv58QRJD_mJUVTMm-mtAjIKr2Xlq1pPnO9he8pFVQM8Uu4QnaAeX_DqVg404Noj00t-a80K26ECDrrdxeT7fNtjsPPcDYALx_93QdeQs"/>
+</div>
+<div>
+<p class="font-semibold text-[#1b140d] dark:text-white">Black Truffle Oil</p>
+<p class="text-xs text-gray-500">250ml Bottle</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-gray-600 dark:text-gray-300">$25.00</td>
+<td class="px-6 py-4 text-center font-medium">1</td>
+<td class="px-6 py-4 text-right font-bold text-primary">$25.00</td>
+</tr>
+<!-- Item 2 -->
+<tr class="group hover:bg-gray-50/50 dark:hover:bg-[#322a21] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="size-12 shrink-0 overflow-hidden rounded-lg bg-gray-100 border border-gray-200 dark:border-[#3f3830]">
+<img alt="Artisan Pasta" class="h-full w-full object-cover" data-alt="Package of handmade artisan pasta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBheWKOVVKqiWQFSqKUsgqg9Mf_oIWud4FBAx32A1K-QO6rkRqnggT0auKZPPlsp7HWcZY5QBq7yUgILVgiN2NMiqzUazKPnaM6kYnjAOteTqFrm6pBrnA-0kSs63vArAtqk9WYpiCCoaDA7O0kNCkPTVXS5pyGYE35kd6Rt_HO1SeT75ocjTY7jYhGbYEVQGiAwwqeaoB3rMw8-qm0F9xKH3B6FN6HUjgyV8tSNnohiZGPo_M6bySn9RZlRs2k0HtCyUtTnF3a9R0"/>
+</div>
+<div>
+<p class="font-semibold text-[#1b140d] dark:text-white">Artisan Tagliatelle</p>
+<p class="text-xs text-gray-500">500g Pack</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-gray-600 dark:text-gray-300">$12.00</td>
+<td class="px-6 py-4 text-center font-medium">2</td>
+<td class="px-6 py-4 text-right font-bold text-primary">$24.00</td>
+</tr>
+</tbody>
+<tfoot class="bg-gray-50/50 dark:bg-[#322a21] border-t border-gray-100 dark:border-[#3f3830]">
+<tr>
+<td class="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-400" colspan="3">Subtotal</td>
+<td class="px-6 py-3 text-right font-bold text-[#1b140d] dark:text-white">$49.00</td>
+</tr>
+<tr>
+<td class="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-400" colspan="3">Shipping</td>
+<td class="px-6 py-3 text-right font-bold text-[#1b140d] dark:text-white">$5.00</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-right font-black text-lg text-[#1b140d] dark:text-white" colspan="3">Total Amount</td>
+<td class="px-6 py-4 text-right font-black text-xl text-primary">$54.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+<!-- Payment Info Card -->
+<section class="rounded-xl border border-gray-100 dark:border-[#3f3830] bg-white dark:bg-[#2c241b] shadow-sm">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-[#3f3830] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h3 class="text-lg font-bold text-[#1b140d] dark:text-white">Payment Information</h3>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<p class="text-xs font-medium uppercase tracking-wide text-gray-500">Payment Method</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">credit_card</span>
+<p class="font-semibold text-[#1b140d] dark:text-white">Razorpay Secure</p>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-medium uppercase tracking-wide text-gray-500">Transaction ID</p>
+<div class="flex items-center gap-2 group cursor-pointer">
+<p class="font-mono text-sm font-medium text-primary bg-primary/5 px-2 py-1 rounded border border-primary/10">pay_29ns9s29x82</p>
+<span class="material-symbols-outlined text-gray-300 text-sm group-hover:text-primary transition-colors">content_copy</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-medium uppercase tracking-wide text-gray-500">Payment Date</p>
+<p class="font-medium text-[#1b140d] dark:text-white">Oct 24, 2023 - 10:32 AM</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-medium uppercase tracking-wide text-gray-500">Status</p>
+<div class="flex items-center gap-1.5 text-green-600 dark:text-green-400 font-bold text-sm">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                                Verified &amp; Paid
+                            </div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Customer & Actions) -->
+<div class="flex flex-col gap-6">
+<!-- Customer Info Card -->
+<section class="rounded-xl border border-gray-100 dark:border-[#3f3830] bg-white dark:bg-[#2c241b] shadow-sm h-fit">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-[#3f3830] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+<h3 class="text-lg font-bold text-[#1b140d] dark:text-white">Customer Info</h3>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-full bg-gray-100 dark:bg-[#382e25] flex items-center justify-center text-primary font-bold text-lg border border-primary/20">
+                                JD
+                            </div>
+<div>
+<h4 class="text-base font-bold text-[#1b140d] dark:text-white">Jane Doe</h4>
+<p class="text-sm text-gray-500 mt-0.5">Customer since 2021</p>
+<div class="mt-3 space-y-2">
+<a class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary/70">mail</span>
+                                        jane.doe@example.com
+                                    </a>
+<a class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary/70">call</span>
+                                        +1 (555) 019-2834
+                                    </a>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-[#3f3830] pt-4">
+<h5 class="text-xs font-bold uppercase tracking-wide text-gray-400 mb-3">Shipping Address</h5>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<p class="text-sm leading-relaxed text-[#1b140d] dark:text-white">
+                                    123 Gourmet Lane, <br/>
+                                    Food City, CA 90210, <br/>
+                                    United States
+                                </p>
+</div>
+<div class="mt-4 h-32 w-full rounded-lg bg-gray-100 bg-cover bg-center overflow-hidden border border-gray-200 dark:border-[#3f3830]" data-alt="Map view showing location of Food City" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5_K7distvhiSEh-3Y9BwxOSKmOktBfDtnFCiynHh0P7ehg4a6VhrTu2nKihw0YVKEa971xEH8MrMGdu2izHkIoMiC_dOCA4ywFLmuOf0Pz--iLGRlAHVB_WdKWlEvnFpnIh9TwKlO4C--kBfNqTWb2jfs0mi9i4WsTpKTJUmEx5DYN4qe5cRfiJCgVVFdL_RGh3NGoBgeK-J1e5PUUA9PyBvqpGvGaxFQaihYpaCIbYZJK2680bCdq6PyP6oDSjl-WyAVMD9sEME");'>
+<div class="flex h-full w-full items-center justify-center bg-black/10 backdrop-blur-[1px]">
+<button class="rounded-full bg-white px-3 py-1 text-xs font-bold text-primary shadow-lg hover:scale-105 transition-transform">Open Map</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Admin Actions Card -->
+<section class="rounded-xl border border-gray-100 dark:border-[#3f3830] bg-white dark:bg-[#2c241b] shadow-sm">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-[#3f3830] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+<h3 class="text-lg font-bold text-[#1b140d] dark:text-white">Admin Actions</h3>
+</div>
+<div class="p-6 space-y-5">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-[#1b140d] dark:text-white">Order Status</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border border-gray-200 dark:border-[#3f3830] bg-background-light dark:bg-[#382e25] px-4 py-2.5 text-sm font-medium text-[#1b140d] dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+<option selected="" value="processing">Processing</option>
+<option value="packed">Packed</option>
+<option value="shipped">Shipped</option>
+<option value="delivered">Delivered</option>
+<option value="cancelled">Cancelled</option>
+</select>
+<span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-[#1b140d] dark:text-white">Admin Note</label>
+<textarea class="w-full resize-none rounded-lg border border-gray-200 dark:border-[#3f3830] bg-background-light dark:bg-[#382e25] px-4 py-2.5 text-sm text-[#1b140d] dark:text-white placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Add internal notes about this order..." rows="3"></textarea>
+</div>
+<div class="pt-2 flex flex-col gap-3">
+<button class="w-full flex justify-center items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow hover:bg-orange-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                                Update Status
+                            </button>
+<button class="w-full flex justify-center items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-transparent px-4 py-3 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#382e25] transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                                Download Invoice
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer Spacer -->
+<div class="h-20"></div>
+</body></html>

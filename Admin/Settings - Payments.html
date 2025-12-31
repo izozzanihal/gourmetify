@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gourmetify - Settings &amp; Payments</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27c0d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #374151;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 antialiased overflow-hidden">
+    <div class="flex h-screen w-full">
+        <!-- Side Navigation -->
+        <aside
+            class="hidden w-64 flex-col border-r border-gray-200 bg-white dark:border-gray-800 dark:bg-[#1a120b] md:flex">
+            <div class="flex h-full flex-col justify-between p-4">
+                <div class="flex flex-col gap-6">
+                    <!-- Brand -->
+                    <div class="flex flex-col px-2">
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+                                <span class="material-symbols-outlined">restaurant_menu</span>
+                            </div>
+                            <h1 class="text-lg font-bold text-gray-900 dark:text-white">Gourmetify</h1>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Admin Dashboard</p>
+                    </div>
+                    <!-- Navigation Links -->
+                    <nav class="flex flex-col gap-1">
+                        <a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-600 transition-colors hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-white/5"
+                            href="Dashboard.html">
+                            <span class="material-symbols-outlined text-[24px]">grid_view</span>
+                            <span class="text-sm font-medium">Dashboard</span>
+                        </a>
+                        <a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-600 transition-colors hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-white/5"
+                            href="Orders/Orders.html">
+                            <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+                            <span class="text-sm font-medium">Orders</span>
+                        </a>
+                        <a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-600 transition-colors hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-white/5"
+                            href="Products.html">
+                            <span class="material-symbols-outlined text-[24px]">restaurant</span>
+                            <span class="text-sm font-medium">Menu</span>
+                        </a>
+                        <a class="group flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary dark:bg-primary/20"
+                            href="#">
+                            <span class="material-symbols-outlined text-[24px] fill-current">settings</span>
+                            <span class="text-sm font-bold">Settings</span>
+                        </a>
+                    </nav>
+                </div>
+                <!-- Footer / Logout -->
+                <div class="flex flex-col gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
+                    <a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-600 transition-colors hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-white/5"
+                        href="#">
+                        <span class="material-symbols-outlined text-[24px]">logout</span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark">
+            <div class="container mx-auto max-w-5xl px-4 py-8 md:px-8">
+                <!-- Breadcrumbs -->
+                <nav class="mb-6 flex items-center text-sm font-medium text-gray-500 dark:text-gray-400">
+                    <a class="hover:text-primary transition-colors" href="#">Home</a>
+                    <span class="mx-2 text-gray-300 dark:text-gray-600">/</span>
+                    <a class="hover:text-primary transition-colors" href="#">Admin</a>
+                    <span class="mx-2 text-gray-300 dark:text-gray-600">/</span>
+                    <span class="text-gray-900 dark:text-white">Settings</span>
+                </nav>
+                <!-- Page Header -->
+                <div class="mb-10 flex flex-col gap-2">
+                    <h1 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white md:text-4xl">Settings
+                        &amp; Payments</h1>
+                    <p class="text-base text-gray-500 dark:text-gray-400">Manage store configuration and payment
+                        verification logs.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <!-- Left Column: Settings Form -->
+                    <div class="order-2 lg:order-1 lg:col-span-5">
+                        <div class="flex flex-col gap-6">
+                            <!-- Section Header -->
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Store Settings</h2>
+                                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Update your store's general
+                                    information.</p>
+                            </div>
+                            <!-- Card -->
+                            <div
+                                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-[#1a120b]">
+                                <form action="#" class="flex flex-col gap-5">
+                                    <!-- Store Name -->
+                                    <div class="flex flex-col gap-1.5">
+                                        <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
+                                            for="store_name">Store Name</label>
+                                        <div class="relative">
+                                            <input
+                                                class="w-full rounded-lg border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm focus:border-primary focus:ring-1 focus:ring-primary dark:border-gray-700 dark:bg-white/5 dark:text-white"
+                                                id="store_name" name="store_name" placeholder="Enter store name"
+                                                type="text" value="Gourmetify Bistro" />
+                                            <span
+                                                class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400 material-symbols-outlined text-[20px]">storefront</span>
+                                        </div>
+                                    </div>
+                                    <!-- Support Email -->
+                                    <div class="flex flex-col gap-1.5">
+                                        <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
+                                            for="support_email">Support Email</label>
+                                        <div class="relative">
+                                            <input
+                                                class="w-full rounded-lg border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm focus:border-primary focus:ring-1 focus:ring-primary dark:border-gray-700 dark:bg-white/5 dark:text-white"
+                                                id="support_email" name="support_email" placeholder="email@example.com"
+                                                type="email" value="help@gourmetify.com" />
+                                            <span
+                                                class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400 material-symbols-outlined text-[20px]">mail</span>
+                                        </div>
+                                    </div>
+                                    <!-- WhatsApp Number -->
+                                    <div class="flex flex-col gap-1.5">
+                                        <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
+                                            for="whatsapp_number">WhatsApp Number</label>
+                                        <div class="relative">
+                                            <input
+                                                class="w-full rounded-lg border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm focus:border-primary focus:ring-1 focus:ring-primary dark:border-gray-700 dark:bg-white/5 dark:text-white"
+                                                id="whatsapp_number" name="whatsapp_number"
+                                                placeholder="+91 00000 00000" type="tel" value="+91 98765 43210" />
+                                            <span
+                                                class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400 material-symbols-outlined text-[20px]">chat</span>
+                                        </div>
+                                        <p class="text-xs text-gray-400 dark:text-gray-500">Used for customer order
+                                            notifications.</p>
+                                    </div>
+                                    <!-- Action Button -->
+                                    <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+                                        <button
+                                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-[#1a120b]"
+                                            type="submit">
+                                            Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Payment Logs -->
+                    <div class="order-1 lg:order-2 lg:col-span-7">
+                        <div class="flex flex-col gap-6">
+                            <!-- Section Header -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Payment Verification
+                                        Logs</h2>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Recent transactions via
+                                        Razorpay.</p>
+                                </div>
+                                <button
+                                    class="rounded-lg border border-gray-200 bg-white p-2 text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-white/5 dark:hover:bg-white/10">
+                                    <span class="material-symbols-outlined">refresh</span>
+                                </button>
+                            </div>
+                            <!-- Table Card -->
+                            <div
+                                class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-[#1a120b]">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full min-w-[600px] text-left">
+                                        <thead>
+                                            <tr
+                                                class="border-b border-gray-100 bg-gray-50/50 dark:border-gray-800 dark:bg-white/5">
+                                                <th
+                                                    class="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                                    Order ID</th>
+                                                <th
+                                                    class="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                                    Payment ID</th>
+                                                <th
+                                                    class="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                                    Amount</th>
+                                                <th
+                                                    class="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 text-center">
+                                                    Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                                            <!-- Row 1 -->
+                                            <tr class="group hover:bg-gray-50/50 dark:hover:bg-white/5">
+                                                <td class="px-5 py-4">
+                                                    <span
+                                                        class="text-sm font-medium text-gray-900 dark:text-white">#ORD-9021</span>
+                                                    <div class="text-xs text-gray-400">Today, 10:23 AM</div>
+                                                </td>
+                                                <td class="px-5 py-4">
+                                                    <code
+                                                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300">pay_Hj89s01</code>
+                                                </td>
+                                                <td class="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                                                    ₹1,240.00
+                                                </td>
+                                                <td class="px-5 py-4 text-center">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]">verified</span>
+                                                        Verified
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <!-- Row 2 -->
+                                            <tr class="group hover:bg-gray-50/50 dark:hover:bg-white/5">
+                                                <td class="px-5 py-4">
+                                                    <span
+                                                        class="text-sm font-medium text-gray-900 dark:text-white">#ORD-9022</span>
+                                                    <div class="text-xs text-gray-400">Today, 09:45 AM</div>
+                                                </td>
+                                                <td class="px-5 py-4">
+                                                    <code
+                                                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300">pay_Mk72x99</code>
+                                                </td>
+                                                <td class="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                                                    ₹850.50
+                                                </td>
+                                                <td class="px-5 py-4 text-center">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]">verified</span>
+                                                        Verified
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <!-- Row 3 -->
+                                            <tr class="group hover:bg-gray-50/50 dark:hover:bg-white/5">
+                                                <td class="px-5 py-4">
+                                                    <span
+                                                        class="text-sm font-medium text-gray-900 dark:text-white">#ORD-9023</span>
+                                                    <div class="text-xs text-gray-400">Yesterday, 11:15 PM</div>
+                                                </td>
+                                                <td class="px-5 py-4">
+                                                    <code
+                                                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300">pay_La11z22</code>
+                                                </td>
+                                                <td class="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                                                    ₹2,100.00
+                                                </td>
+                                                <td class="px-5 py-4 text-center">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700 dark:bg-orange-500/10 dark:text-orange-400">
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                                                        Pending
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <!-- Row 4 -->
+                                            <tr class="group hover:bg-gray-50/50 dark:hover:bg-white/5">
+                                                <td class="px-5 py-4">
+                                                    <span
+                                                        class="text-sm font-medium text-gray-900 dark:text-white">#ORD-9024</span>
+                                                    <div class="text-xs text-gray-400">Yesterday, 08:30 PM</div>
+                                                </td>
+                                                <td class="px-5 py-4">
+                                                    <code
+                                                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300">pay_Op33q44</code>
+                                                </td>
+                                                <td class="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                                                    ₹450.00
+                                                </td>
+                                                <td class="px-5 py-4 text-center">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 dark:bg-red-500/10 dark:text-red-400">
+                                                        <span class="material-symbols-outlined text-[14px]">error</span>
+                                                        Failed
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <!-- Row 5 -->
+                                            <tr class="group hover:bg-gray-50/50 dark:hover:bg-white/5">
+                                                <td class="px-5 py-4">
+                                                    <span
+                                                        class="text-sm font-medium text-gray-900 dark:text-white">#ORD-9025</span>
+                                                    <div class="text-xs text-gray-400">Yesterday, 06:12 PM</div>
+                                                </td>
+                                                <td class="px-5 py-4">
+                                                    <code
+                                                        class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300">pay_Ws55r66</code>
+                                                </td>
+                                                <td class="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                                                    ₹1,890.00
+                                                </td>
+                                                <td class="px-5 py-4 text-center">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                                                        <span
+                                                            class="material-symbols-outlined text-[14px]">verified</span>
+                                                        Verified
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Pagination -->
+                                <div
+                                    class="flex items-center justify-between border-t border-gray-100 bg-gray-50 px-5 py-3 dark:border-gray-800 dark:bg-white/5">
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">Showing 1-5 of 120</span>
+                                    <div class="flex gap-2">
+                                        <button
+                                            class="flex h-8 w-8 items-center justify-center rounded border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10">
+                                            <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                                        </button>
+                                        <button
+                                            class="flex h-8 w-8 items-center justify-center rounded border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10">
+                                            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

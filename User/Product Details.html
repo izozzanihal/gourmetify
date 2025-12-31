@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gourmetify - Vintage Aged Gouda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27c0d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light text-[#1c140d] font-display overflow-x-hidden antialiased">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#f4ede7]">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Nav Links -->
+                <div class="flex items-center gap-8 lg:gap-12">
+                    <a class="flex items-center gap-2 group" href="index.html">
+                        <div class="text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-3xl">restaurant_menu</span>
+                        </div>
+                        <h2 class="text-[#1c140d] text-xl font-bold tracking-tight">Gourmetify</h2>
+                    </a>
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-[#1c140d] text-sm font-semibold hover:text-primary transition-colors"
+                            href="Product Listing.html">Shop</a>
+                        <a class="text-[#1c140d] text-sm font-semibold hover:text-primary transition-colors"
+                            href="#">Recipes</a>
+                        <a class="text-[#1c140d] text-sm font-semibold hover:text-primary transition-colors"
+                            href="Info/About.html">Our Story</a>
+                    </nav>
+                </div>
+                <!-- Search & Actions -->
+                <div class="flex items-center gap-4 lg:gap-6">
+                    <!-- Search Bar (Desktop) -->
+                    <div
+                        class="hidden lg:flex items-center bg-[#f4ede7] rounded-full px-4 py-2 w-64 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                        <span class="material-symbols-outlined text-[#9c7149]">search</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-sm text-[#1c140d] placeholder-[#9c7149] w-full ml-2"
+                            placeholder="Search for cheese..." type="text" />
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="p-2 hover:bg-[#f4ede7] rounded-full transition-colors text-[#1c140d]">
+                            <span class="material-symbols-outlined">person</span>
+                        </button>
+                        <button class="relative p-2 hover:bg-[#f4ede7] rounded-full transition-colors text-[#1c140d]">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                            <span class="absolute top-1 right-1 size-2 bg-primary rounded-full"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+        <!-- Breadcrumbs -->
+        <div class="flex flex-wrap gap-2 text-sm font-medium mb-8">
+            <a class="text-[#9c7149] hover:text-primary transition-colors" href="index.html">Home</a>
+            <span class="text-[#e8dbce]">/</span>
+            <a class="text-[#9c7149] hover:text-primary transition-colors" href="#">Cheese</a>
+            <span class="text-[#e8dbce]">/</span>
+            <span class="text-[#1c140d]">Artisanal Cheddar</span>
+        </div>
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 mb-20">
+            <!-- Left Column: Images -->
+            <div class="flex flex-col gap-4">
+                <div
+                    class="relative w-full aspect-square bg-white rounded-2xl overflow-hidden shadow-sm border border-[#f4ede7] group">
+                    <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Close up of a large wedge of vintage aged gouda cheese on a wooden board"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCC5bvhRl4PHGfXrEww9QnFRgoTgv69JG-hidAgHkT3mSTSMvjHq0LiSc1N-RrWT0t9xwi0zKV9gEnUgu3FQwmja4PrdR8xb4lIseqNLszs3dzay7fldAGTxBPEUlGv3zjIthvfZOxWLN2VGIsGIR_SkB_Jq_jW00ZxTUNWu5QU0DvgARF1zYsbXRf_V_-Yb9nxKhmvdrnLiC017sWB8Zdr82oUVwoiC-Skv8RXLZu4BoI4hAKsRkf0HjZzL5yV8almHsO0yg0I7Bk');">
+                    </div>
+                    <div
+                        class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Best Seller</div>
+                </div>
+                <!-- Thumbnails -->
+                <div class="grid grid-cols-4 gap-4">
+                    <button class="aspect-square rounded-xl border-2 border-primary overflow-hidden">
+                        <div class="w-full h-full bg-center bg-cover" data-alt="Thumbnail of gouda cheese wedge"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9cJN0F5HuPPLNQiDEDSypCJlMY2Y8kBYYw90hD0Sfe29KDsB12gIeZhxgmXfd4WMU89NM7O9NjXW_-UZMonkoXmvXZHflQXWjV12Fzz04OUiD7fI3ucXtbDEGRZDHB-OD8OH9_7seXpLBp7IjR2Xb-r_f_MIfpKGxDD4FabG9ghdlpw3Qr_n4D_L9THqtGHcAaCac5iPXpoH_Rfh7Xze0o_sD3XulISucCdTGMxlStZjGULdwWTg5ep05lgaH63mdL5ps0Ee6ix4');">
+                        </div>
+                    </button>
+                    <button
+                        class="aspect-square rounded-xl border-2 border-transparent hover:border-[#e8dbce] overflow-hidden transition-colors">
+                        <div class="w-full h-full bg-center bg-cover" data-alt="Thumbnail of cheese texture close up"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwIA1UzoHPHjOs5QIeHXfAO66sRstfRLkT4hiO5toBYAkAERJjR7OeB6ICFZUgfmb2qv4Yt2sDZrmq_qD9FzfhQpkQ4b9R5mOdeDfleEDkqM2mbpcjbm3I5Qg9ev2Wrxnm3M6lySxX7MGBF2eI7OUSF4ZetFzzWcn-IdtkX_ZRJseavpNZckAkxZow2Z8K-9-TOHN57AbK8eX7zgqugtU2N83QNZOkD91cjriW5dNnKcDYhFmVcjdVWR_3ovhg2KvWtoOHZSyiIBQ');">
+                        </div>
+                    </button>
+                    <button
+                        class="aspect-square rounded-xl border-2 border-transparent hover:border-[#e8dbce] overflow-hidden transition-colors">
+                        <div class="w-full h-full bg-center bg-cover" data-alt="Thumbnail of cheese served with wine"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDRPMhxUt1USufl0yNGRAsmXESNkXgiSbKDTFYXZpPBHF9KPS1d4aeCM2Nfv3QHILvfcAFGgHimXwBj81KSJL5xl5am5i0HCAcNLMsQLZJ166yH1ovqPE05TrWoAXqxWpbFYwwucYsXf9ilZEyaM4ihyMnSS3kGCL5PMric8MYyEPLUT3vQWT2DcwG6wsXYfGDNcCexnNgz5ggKcLtRYjP7l4a_lQaUWtPAKfVbRM92X7cFA8xW9gnUFkXLQvQ8moyTWEYTv9q7kM');">
+                        </div>
+                    </button>
+                    <button
+                        class="aspect-square rounded-xl border-2 border-transparent hover:border-[#e8dbce] overflow-hidden transition-colors relative">
+                        <div class="w-full h-full bg-center bg-cover opacity-60"
+                            data-alt="Thumbnail of cheese packaging"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0FoyoUQ4kf9ToPOyuSpJG2dSoVuyRcu76RR6Prhdjc3gdR5V0r_yjl_NzDIE5LRj6gzhHtOObm4DurIHkxqTxHnT-YxqUPb2ec8jA7lzH58SCh19DVd08XJg9Ix2lCgIs3-TjtsmAfCxcTvxZklPgKTjm10fkWAwtNphF7NsgDNcvn7gy14i_j2tYAGjl80G2jyUVJSTIZHRiTMrF-Apfd1kyPGOjyfW_o9lsSfp4h5FKxtjHbB_nFlZBA1Jal5G9L7gpY1JaZyw');">
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center font-bold text-sm">+2</div>
+                    </button>
+                </div>
+            </div>
+            <!-- Right Column: Details -->
+            <div class="flex flex-col">
+                <!-- Brand & Title -->
+                <div class="mb-2">
+                    <span class="text-primary font-bold text-sm tracking-widest uppercase mb-1 block">The Cheese
+                        Co.</span>
+                    <h1
+                        class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#1c140d] leading-tight tracking-tight mb-4">
+                        Vintage Aged Gouda - 200g
+                    </h1>
+                    <!-- Ratings -->
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="flex text-primary">
+                            <span class="material-symbols-outlined fill-current text-[20px]">star</span>
+                            <span class="material-symbols-outlined fill-current text-[20px]">star</span>
+                            <span class="material-symbols-outlined fill-current text-[20px]">star</span>
+                            <span class="material-symbols-outlined fill-current text-[20px]">star</span>
+                            <span class="material-symbols-outlined fill-current text-[20px] opacity-50">star</span>
+                        </div>
+                        <span
+                            class="text-sm font-medium text-[#1c140d] underline decoration-[#e8dbce] underline-offset-4 cursor-pointer">4.8
+                            (124 reviews)</span>
+                    </div>
+                </div>
+                <!-- Price -->
+                <div class="flex items-end gap-3 mb-8 border-b border-[#f4ede7] pb-8">
+                    <span class="text-4xl font-black text-primary">$12.99</span>
+                    <span class="text-lg text-[#9c7149] line-through font-medium mb-1">$15.99</span>
+                    <span class="text-xs font-bold bg-[#1c140d] text-white px-2 py-1 rounded mb-2">18% OFF</span>
+                </div>
+                <!-- Description -->
+                <p class="text-[#4a3b32] text-lg leading-relaxed mb-8">
+                    A rich, nutty flavor profile aged for 18 months. Perfect for cheese platters and pairing with robust
+                    red wines. Handcrafted by master cheesemakers using traditional methods for an authentic taste
+                    experience.
+                </p>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                    <!-- Quantity Stepper -->
+                    <div class="flex items-center border border-[#e8dbce] rounded-lg h-12 w-fit bg-white">
+                        <button
+                            class="w-12 h-full flex items-center justify-center text-[#1c140d] hover:bg-[#f8f7f5] rounded-l-lg transition-colors">
+                            <span class="material-symbols-outlined text-sm">remove</span>
+                        </button>
+                        <input class="w-12 text-center border-none p-0 text-lg font-bold text-[#1c140d] focus:ring-0"
+                            readonly="" type="text" value="1" />
+                        <button
+                            class="w-12 h-full flex items-center justify-center text-[#1c140d] hover:bg-[#f8f7f5] rounded-r-lg transition-colors">
+                            <span class="material-symbols-outlined text-sm">add</span>
+                        </button>
+                    </div>
+                    <!-- Add to Cart -->
+                    <a href="Cart.html"
+                        class="flex-1 h-12 bg-primary hover:bg-[#d96a00] text-white font-bold text-base rounded-lg shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        Add to Cart
+                    </a>
+                    <!-- Wishlist -->
+                    <button
+                        class="h-12 w-12 border border-[#e8dbce] rounded-lg flex items-center justify-center text-[#1c140d] hover:border-primary hover:text-primary transition-colors bg-white">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                </div>
+                <!-- Trust Indicators -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-[#f4ede7]">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#fef2e6] flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">verified</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-[#1c140d]">100% Authentic</span>
+                            <span class="text-xs text-[#9c7149]">Direct from makers</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-[#f4ede7]">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#fef2e6] flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">verified_user</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-[#1c140d]">Secure Payment</span>
+                            <span class="text-xs text-[#9c7149]">Encrypted</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-[#f4ede7]">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#fef2e6] flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">local_shipping</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-[#1c140d]">Fast Delivery</span>
+                            <span class="text-xs text-[#9c7149]">Next day available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Details Tabs -->
+        <div class="mb-20">
+            <div class="flex border-b border-[#e8dbce] mb-8 overflow-x-auto no-scrollbar">
+                <button
+                    class="px-8 py-4 text-primary border-b-2 border-primary font-bold text-sm sm:text-base whitespace-nowrap">Description</button>
+                <button
+                    class="px-8 py-4 text-[#9c7149] hover:text-[#1c140d] font-medium text-sm sm:text-base whitespace-nowrap transition-colors">Ingredients
+                    &amp; Nutrition</button>
+                <button
+                    class="px-8 py-4 text-[#9c7149] hover:text-[#1c140d] font-medium text-sm sm:text-base whitespace-nowrap transition-colors">Storage
+                    &amp; Expiry</button>
+                <button
+                    class="px-8 py-4 text-[#9c7149] hover:text-[#1c140d] font-medium text-sm sm:text-base whitespace-nowrap transition-colors">Reviews
+                    (124)</button>
+            </div>
+            <div
+                class="grid grid-cols-1 lg:grid-cols-3 gap-12 text-[#4a3b32] bg-white p-8 rounded-2xl shadow-sm border border-[#f4ede7]">
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-xl font-bold text-[#1c140d]">About this Product</h3>
+                    <p class="leading-relaxed">
+                        Our Vintage Aged Gouda is a masterpiece of Dutch cheesemaking tradition. Aged carefully for 18
+                        months on wooden shelves, it develops a deep amber color and a texture that features crunchy
+                        salt crystals—a hallmark of quality aged Gouda.
+                    </p>
+                    <p class="leading-relaxed">
+                        The flavor is intense yet balanced, offering notes of butterscotch and roasted nuts with a
+                        lingering savory finish. It pairs exceptionally well with full-bodied red wines like Cabernet
+                        Sauvignon or a dark stout beer.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-[#1c140d] mb-2">Key Highlights</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                Aged 18 Months
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                Grass-fed Cow's Milk
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                No Artificial Preservatives
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Related Products -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-[#1c140d]">You might also like</h2>
+                <a class="text-primary font-bold text-sm hover:underline" href="Product Listing.html">View All</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="group bg-white rounded-xl border border-[#f4ede7] overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] bg-[#fcfaf8] overflow-hidden">
+                        <div class="w-full h-full bg-center bg-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Artisanal crackers on a white surface"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIoHE-ZtVf6DnaC24XF3jbkbx3UhsuTkEcFih3TgoWSKOMytBnSLmeV39D3t1XhTSU14VKkRnAoIMi5S916T6bobicUersh2w4Rh6MgQ9_iak3tCcRoOyalfrMwoUjJUJAvIWnvDmqsPZa4FrCHEkP-i_rfUmjNprCzomd1mOFJA-bJwJHZk62h2hIBQVdvOqy2zQjqhAnWX9jraiAh67J2Lx50j1BLmDecZAip9zSjMld1ey2qg4CNmY1ssSCc8hlKl6ihEVg7yY');">
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur rounded-full text-[#1c140d] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="text-xs text-[#9c7149] font-medium mb-1">Bakery</div>
+                        <h3 class="font-bold text-[#1c140d] text-base mb-2 line-clamp-1">Rosemary Artisan Crackers</h3>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="text-primary font-bold text-lg">$5.50</span>
+                            <button
+                                class="w-8 h-8 rounded-full bg-[#fef2e6] text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="group bg-white rounded-xl border border-[#f4ede7] overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] bg-[#fcfaf8] overflow-hidden">
+                        <div class="w-full h-full bg-center bg-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Jar of fig jam with a spoon"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBdgYB_87r4U7jweWoaRdF1KnIec9Z9o6kLslt5Yk6c-CLv-0IWhpWmew0lGQwlggK07wLLbiOGsVLdm55_xlvBU-_ZQ8OyLut5hcm2Si9SHW_gOLlTrdAMnW2J34C5kqnVmprmeKnWPDiVFpJVJRtYxP61mUTdciXEHTpdxGSAsNmrLYWUMjRk-TLJb2Pe_5QWEWdTW0hA5cPFCVpETLvktZk7iKy8J_sqsOevtPQcP2SLB36ZhMUFb9LDSUdAVdCUlVU8i_Hd6Q');">
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="text-xs text-[#9c7149] font-medium mb-1">Pantry</div>
+                        <h3 class="font-bold text-[#1c140d] text-base mb-2 line-clamp-1">Organic Fig Preserve</h3>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="text-primary font-bold text-lg">$8.99</span>
+                            <button
+                                class="w-8 h-8 rounded-full bg-[#fef2e6] text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="group bg-white rounded-xl border border-[#f4ede7] overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] bg-[#fcfaf8] overflow-hidden">
+                        <div class="w-full h-full bg-center bg-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Glass of red wine next to a bottle"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMoOKJyDKmy8IsyTYiWb8LWZtndC98OgB0BvuTi7Aq3VlA8l0hbeGCH47iVdjocPhT0RBqjKfFjyTWtp_OW4fEPHCtRyFid1HEpIR4GQYLxyE3zIRCdpjENOeANRCHL9MzNb_MH0nmSJfvxJIsX-wfoKkEcZYewrOl6B9y4u0QJi0DgOvxGnD-fradMgZqMbOKx2PgpoIcZtk7IUEsMhsDdXF9BalLOipd5joQjvVPqvLBjVQJuOe-uLA1fNbsGCktbo4dDzDVULs');">
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-[#1c140d] text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                            NEW</div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="text-xs text-[#9c7149] font-medium mb-1">Wine Cellar</div>
+                        <h3 class="font-bold text-[#1c140d] text-base mb-2 line-clamp-1">Cabernet Sauvignon 2019</h3>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="text-primary font-bold text-lg">$24.00</span>
+                            <button
+                                class="w-8 h-8 rounded-full bg-[#fef2e6] text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div
+                    class="group bg-white rounded-xl border border-[#f4ede7] overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] bg-[#fcfaf8] overflow-hidden">
+                        <div class="w-full h-full bg-center bg-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Block of blue cheese on a dark board"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCbiFXWi-aTn9V3zLMLXvRQI7gbCYmtiU9izNsZ0wX-GJLjrrVjNDPZT1G6UqWBbd4XifHJm3a0ml09wejnGByBBz85O-62Fs9aHEwTb4LwTcRdBJ_lWFQMTrN7SZqya8JlekDU-Bz-YhoNkFEVxgncOvWx8awwHV7BXPAOa-_iljMQNdomyXb533zTVSNefigsySDJOOVP2GrCkvvsxlwM07f4hFekNyZ76WMRtHzEAfG_4q_cZJPn8Ib8AR0Ilmb_KwlXg1J9OY');">
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="text-xs text-[#9c7149] font-medium mb-1">Cheese</div>
+                        <h3 class="font-bold text-[#1c140d] text-base mb-2 line-clamp-1">Royal Blue Stilton</h3>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="text-primary font-bold text-lg">$16.50</span>
+                            <button
+                                class="w-8 h-8 rounded-full bg-[#fef2e6] text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Simple Footer -->
+    <footer class="bg-white border-t border-[#f4ede7] py-12">
+        <div
+            class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">restaurant_menu</span>
+                <span class="font-bold text-lg text-[#1c140d]">Gourmetify</span>
+            </div>
+            <p class="text-[#9c7149] text-sm">© 2023 Gourmetify. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

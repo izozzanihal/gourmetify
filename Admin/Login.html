@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gourmetify Admin Login</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27c0d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col justify-center items-center p-4">
+    <!-- Main Card Container -->
+    <div
+        class="w-full max-w-[440px] bg-white dark:bg-[#1a120b] rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 overflow-hidden relative">
+        <!-- Optional Top Decorative Line -->
+        <div class="h-1.5 w-full bg-primary"></div>
+        <div class="p-8 sm:p-10">
+            <!-- Header / Logo Area -->
+            <div class="flex flex-col items-center mb-8">
+                <div
+                    class="size-12 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center mb-4 text-primary">
+                    <span class="material-symbols-outlined text-[28px]">restaurant_menu</span>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Gourmetify Admin</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm text-center">Please enter your details to sign
+                    in.</p>
+            </div>
+            <!-- Login Form -->
+            <form action="Dashboard.html" class="space-y-5">
+                <!-- Email Field -->
+                <div class="space-y-1.5">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="email">Email
+                        address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <span class="material-symbols-outlined text-[20px]">mail</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-lg border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#2a2018] pl-10 pr-3 py-3 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-1 sm:text-sm transition-colors"
+                            id="email" name="email" placeholder="admin@gourmetify.com" type="email" />
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                            for="password">Password</label>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <span class="material-symbols-outlined text-[20px]">lock</span>
+                        </div>
+                        <input
+                            class="block w-full rounded-lg border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#2a2018] pl-10 pr-10 py-3 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-1 sm:text-sm transition-colors"
+                            id="password" name="password" placeholder="••••••••" type="password" />
+                        <div
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                            <span class="material-symbols-outlined text-[20px]">visibility</span>
+                        </div>
+                    </div>
+                    <!-- Error Message Example (Hidden by default, showing here for visual structure as requested) -->
+                    <!-- <p class="text-xs text-red-500 mt-1 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">error</span>
+                        Invalid password credentials
+                    </p> -->
+                </div>
+                <!-- Remember & Forgot -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input
+                            class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary bg-gray-50 dark:bg-[#2a2018] dark:border-gray-600"
+                            id="remember-me" name="remember-me" type="checkbox" />
+                        <label class="ml-2 block text-sm text-gray-600 dark:text-gray-400" for="remember-me">Remember
+                            me</label>
+                    </div>
+                    <div class="text-sm">
+                        <a class="font-medium text-primary hover:text-[#d66a0b] transition-colors" href="#">Forgot
+                            password?</a>
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <button
+                    class="group relative flex w-full justify-center rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#d66a0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-200 active:scale-[0.98]"
+                    type="submit">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <span
+                            class="material-symbols-outlined text-white/60 group-hover:text-white/90 transition-colors text-[20px]">login</span>
+                    </span>
+                    Sign in
+                </button>
+            </form>
+            <!-- Footer Warning -->
+            <div class="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 text-center">
+                <div class="flex items-center justify-center gap-2 text-gray-400 dark:text-gray-500">
+                    <span class="material-symbols-outlined text-[18px]">verified_user</span>
+                    <span class="text-xs font-medium uppercase tracking-wider">Authorized access only</span>
+                </div>
+                <p class="mt-2 text-[10px] text-gray-400/60 dark:text-gray-600">
+                    System activity is monitored and logged. Unauthorized access is prohibited.
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Background Decoration (Subtle Pattern) -->
+    <div class="fixed inset-0 -z-10 opacity-40 pointer-events-none" data-alt="Abstract minimal dot pattern background"
+        style="background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 24px 24px;">
+    </div>
+</body>
+
+</html>

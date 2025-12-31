@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Gourmetify - Premium Product Listing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f27c0d",
+            "background-light": "#f8f7f5",
+            "background-dark": "#221910",
+            "card-bg": "#ffffff",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+            'hover': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)'
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-[#1c140d] min-h-screen flex flex-col font-display selection:bg-primary/30">
+  <!-- Header -->
+  <div
+    class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-[#f4ede7] dark:bg-background-dark/95 dark:border-white/10">
+    <header
+      class="layout-container mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16 sm:h-20">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 text-[#1c140d] dark:text-white">
+        <div class="size-8 text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]">local_dining</span>
+        </div>
+        <h1 class="text-xl font-black tracking-tight">Gourmetify</h1>
+      </div>
+      <!-- Navigation (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-[#1c140d] dark:text-white hover:text-primary transition-colors text-sm font-semibold"
+          href="index.html">Home</a>
+        <a class="text-primary text-sm font-semibold" href="Product Listing.html">Shop</a>
+        <a class="text-[#1c140d] dark:text-white hover:text-primary transition-colors text-sm font-semibold"
+          href="Info/About.html">About</a>
+        <a class="text-[#1c140d] dark:text-white hover:text-primary transition-colors text-sm font-semibold"
+          href="Info/Get Help.html">Contact</a>
+      </nav>
+      <!-- Actions -->
+      <div class="flex items-center gap-4">
+        <button class="p-2 text-[#1c140d] dark:text-white hover:text-primary transition-colors">
+          <span class="material-symbols-outlined">search</span>
+        </button>
+        <a href="Cart.html"
+          class="relative flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 hover:bg-primary/20 transition-colors group">
+          <span
+            class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">shopping_cart</span>
+          <span class="text-sm font-bold text-primary">3</span>
+        </a>
+      </div>
+    </header>
+  </div>
+  <!-- Main Content -->
+  <main class="flex-1 layout-container mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Page Heading -->
+    <section class="mb-10">
+      <div class="flex flex-col items-start gap-2">
+        <div class="flex flex-col gap-1">
+          <span class="text-primary text-sm font-semibold tracking-wider uppercase">Collection</span>
+          <h2 class="text-4xl md:text-5xl font-black text-[#1c140d] dark:text-white tracking-tight">Chocolates / Snacks
+          </h2>
+        </div>
+        <p class="text-[#6b7280] dark:text-gray-400 text-lg font-medium">Authentic imported products</p>
+        <div class="h-1 w-24 bg-primary rounded-full mt-4"></div>
+      </div>
+    </section>
+    <!-- Filters & Sorting -->
+    <section class="sticky top-16 sm:top-20 z-40 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div
+        class="bg-white dark:bg-[#2c241b] rounded-xl shadow-soft border border-[#f4ede7] dark:border-white/5 p-3 flex flex-wrap items-center justify-between gap-4">
+        <!-- Left: Filters -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar mask-image-fade">
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium shadow-sm hover:shadow-md transition-all whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+            <span>Filters</span>
+          </button>
+          <div class="h-6 w-px bg-gray-200 dark:bg-white/10 mx-1"></div>
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-[#f8f7f5] dark:bg-white/5 text-[#1c140d] dark:text-white hover:bg-primary/10 hover:text-primary rounded-lg text-sm font-medium transition-colors whitespace-nowrap border border-transparent hover:border-primary/20">
+            <span>Category</span>
+            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+          </button>
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-[#f8f7f5] dark:bg-white/5 text-[#1c140d] dark:text-white hover:bg-primary/10 hover:text-primary rounded-lg text-sm font-medium transition-colors whitespace-nowrap border border-transparent hover:border-primary/20">
+            <span>Price Range</span>
+            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+          </button>
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-[#f8f7f5] dark:bg-white/5 text-[#1c140d] dark:text-white hover:bg-primary/10 hover:text-primary rounded-lg text-sm font-medium transition-colors whitespace-nowrap border border-transparent hover:border-primary/20">
+            <span>Brand</span>
+            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+          </button>
+        </div>
+        <!-- Right: Sort -->
+        <div class="flex items-center gap-2 ml-auto">
+          <span class="text-sm text-gray-500 hidden sm:block">Sort by:</span>
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-transparent text-[#1c140d] dark:text-white font-medium text-sm hover:text-primary transition-colors">
+              <span>Popularity</span>
+              <span class="material-symbols-outlined text-[20px]">sort</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Product Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Dark chocolate bar packaging on a beige background"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHbWTiHMb8aBH6fdglJrskakfROMa1dfd1PRVmEql99e5MTheOZs0HXDoOnWzCk2znKYCD7bzvhMfKm-hLkq4YR8evi1NzBHM3ET-EFSGlS1a1rD2kr0nS_U-vl0d28-wYBstfbGKnICv4evKFhOF1b21kOHspB6z03S5JSU7Lf3-GJGg_MuDa2uj_s8YEei_c7kxUZS2yvL8D1BZZKwYxO2SjKMjd1J-P44N3ViR_cBuYxNxz5jek9OP46kVSyM_bgOEnzgNFYDM');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Lindt</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            <a href="Product Details.html">Lindt Excellence 70% Cocoa Dark Chocolate</a>
+          </h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$4.50</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 2 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Gold wrapped Ferrero Rocher chocolates in a box"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDJuWS0Yy3v2mh5BU4_GSsk1xpJnjdEUNoiYac8zXuhYd9YJ-SalVYXxVJx_fPIQ9dosBKHZOqtPueHQIVYfLxYp6LHS1Q5Rt3EdQ9qv3Ygr9er6o-ZegffTwkmblYmN6F143XRpi-tYqI8qwvbJvLcjRVHOGreaPFohQI4pMN1HFpJe42x1WUFqfcEHej-N9FlCVlCmNJrB73H_0W4cL5n28gj00FS2qsx5MZA57ZTIaynqqpj_g0PhvIIuMYaHSqQPVSmDDuUMs');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Ferrero</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Ferrero Rocher Hazelnut Chocolates 24 Pack</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$12.99</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 3 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Triangular Toblerone chocolate bar packaging"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1v4Uk81DAJp8azT-X6uM34MBN-OL5sC-rSlRVAZJNkVMxZ0l9-GG-0UNZJNhgyvkLqx-bvx8SFl7qAyLNSSWGq3bWXNNlGu6hOfrNpsgMMtC_C8YqKME6cQ2ajOrma8JMeb16FEA0WoJzVKE41VwkBDrSn8UAmlFSyeM9pQygIOEVx_wFsmJwC4J74z7SfLbNGJobZGyrVC6KLba4DmvX__I2xrhbRFXBhA4RhbKxxgGyiwEFQNpqekL0oc-UKTaREKh5qYWFNpM');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Toblerone</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Toblerone Swiss Milk Chocolate with Honey</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$3.25</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 4 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Kinder Bueno chocolate bars in wrapper"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8X4jfZtYVdrt2-bKXMGSm8bpDTR39WynWwrFYGlXOuH0Qp1KXw8hA_PnILzu8nOzJglKFOWrJ0y85fF5zmEDgu4X7pNreerMeidxH4HIxB4Vhbrm7SM7vmg09eMDnDVKLwCWTty3CCAjgclH5_mPbIXmjWtvI-RFVWAUi7V4Jg4GqGLcNzx55RdXX08EnWUNjZOH-qEhCsQCOqhOMAThiiObg-F4fTRhWAVNTS3BTvl6wYVGoRbp7eQawrEA1UBb7pLPIXdadmRU');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Kinder</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Kinder Bueno Milk Chocolate and Hazelnut Cream</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$22.50</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 5 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Colourful macaroons in a neat row"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOnENI95e_CQk7LqGCYtuhPdicp54unxLQilJ9G4c0Gcz2WBoPkqymcauZDZGLt0v8ejTV6sfHvQY4CGBvFwYtb9X8oeCu-8IYmopDV8Vlr9YT_GQX1-ZA3ORikN8uztwZWwUvq5VFMIljtajrdlHwbpf9WT-WoDU2dRO6oR3sWiWzG8Us20P49gH4kIQeheuoCjb-E8UqHmICbjnYRvLvrKlngfTdHfxwEEiGcVmHA3Fz8Gvy-wQEZw0zNhddPAfn9b6q7h1XEz0');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Laduree</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Assorted French Macarons Gift Box</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$35.00</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+            Low Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Artisan chocolate truffles with nuts"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzKAln4V7VwkFWHeGHdpG7714omAZMr2apNiPRmeEevM8E_FG1TMTNLC2wDImR-2Sr0v2IWDviKVqrcjGUqx-1Px8XbksV7XylzENyZLrJZuuwu5eTZB3k8pByAs1LLccsIKu9tU0yBH1k3lea_2qRVlYdtNgioKECXx21Dpg9Y0iqAfyYXVervfWEwAMJ63s-Dwfl-4JetG3kZtxl5udkuhznDH__AIAabGgRfAgdhyw824n2a1E3Xd-qGiHjbNNcrmAaoZjGL_I');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Godiva</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Godiva Masterpieces Hazelnut Oyster</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$8.99</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 7 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Milka purple chocolate bar with alpine milk"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhhQngrqDFmwAZ-I0_hh80e0dixPxLwbSm4k9AvX51uM8gKJetxyk_E3B6Scqki2GbsK9AbVnDcqkk0D5IG84OJ4ES9Z5xP9evACA8GLL_7jPqKSb2ZorN08s3--n1fZxnkZNkngWhnHBk1PlJ3EpWozpxFFMaC-CXEX6Dl9EF4nWtEJYrdyCQXWSKEfiuUIv0aM_lcJOSqPKvSi8KQVXfTvdHi7rY7xo0YRMXOK9k1RZtbpuAme5nOwJZ7wzrUn9vXHzrkSbqros');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Milka</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Milka Alpine Milk Chocolate Bar</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$3.50</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- Card 8 -->
+      <article
+        class="group relative flex flex-col bg-white dark:bg-[#2c241b] rounded-2xl border border-transparent hover:border-primary/20 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden h-full">
+        <div class="relative aspect-square overflow-hidden bg-[#f4ede7]">
+          <div
+            class="absolute top-3 left-3 z-10 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            In Stock
+          </div>
+          <button
+            class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white dark:hover:bg-black text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <span class="material-symbols-outlined text-[20px] font-variation-FILL">favorite</span>
+          </button>
+          <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Reese's peanut butter cups in orange wrapper"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCp-6qkbQFWQs-rN9ePNRW5-3MgByIMDbE4-3vya-0OZO52qsRxdxdcZ_lApv4VIVBUa2G2pk07pLf-0R8dmwH44STfbhiSayUntPAh3pGhLTvrwaSyZfmu118YtqhHQ4MxPSxfyzzkBKMZJiS2qcwOxffee7fofxvKCVHYZ5Qam-r2JguTVJSuFHgFWam2Flh0fgPvDIJOFP9rSo5hOX0CgNMUZKeDLD13A9RO6qh9SGEOxax6bnIf0KZhI954ushqRowFNr2yfAg');">
+          </div>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <div class="mb-1 text-xs font-medium text-[#9c7149] uppercase tracking-wide">Reese's</div>
+          <h3 class="text-base font-bold text-[#1c140d] dark:text-white leading-tight mb-2 line-clamp-2 min-h-[2.5rem]">
+            Reese's Peanut Butter Cups 3 Pack</h3>
+          <div class="mt-auto pt-4 flex items-center justify-between">
+            <p class="text-lg font-bold text-primary">$1.99</p>
+            <button
+              class="flex items-center justify-center p-2 rounded-lg bg-primary text-[#1c140d] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20">
+              <span class="material-symbols-outlined text-[20px] font-medium">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <!-- Pagination -->
+    <div class="mt-16 flex justify-center">
+      <nav aria-label="Pagination" class="flex items-center gap-2">
+        <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 text-gray-500 disabled:opacity-50">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <button class="w-10 h-10 rounded-lg bg-primary text-[#1c140d] font-bold shadow-md shadow-primary/20">1</button>
+        <button
+          class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">2</button>
+        <button
+          class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">3</button>
+        <span class="text-gray-400 px-2">...</span>
+        <button
+          class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">8</button>
+        <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 text-gray-500">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-[#1a120b] border-t border-[#f4ede7] dark:border-white/5 mt-10">
+    <div class="layout-container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center justify-center gap-6">
+        <!-- Brand Icon -->
+        <div class="size-10 text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[40px]">local_dining</span>
+        </div>
+        <!-- Links -->
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <a class="text-base text-gray-500 hover:text-primary transition-colors" href="Info/About.html">About Us</a>
+          <a class="text-base text-gray-500 hover:text-primary transition-colors" href="#">Shipping</a>
+          <a class="text-base text-gray-500 hover:text-primary transition-colors" href="#">Returns</a>
+          <a class="text-base text-gray-500 hover:text-primary transition-colors" href="Info/Get Help.html">Contact</a>
+          <a class="text-base text-gray-500 hover:text-primary transition-colors" href="#">Careers</a>
+        </div>
+        <!-- Copyright -->
+        <p class="text-sm text-gray-400">© 2023 Gourmetify. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

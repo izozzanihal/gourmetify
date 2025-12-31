@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Gourmetify Product Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f27c0d",
+            "background-light": "#fcfaf8",
+            "background-dark": "#221910",
+            "neutral-100": "#f4ede7",
+            "neutral-800": "#1c140d",
+            "neutral-500": "#9c7149",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for table if needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-neutral-800 dark:text-neutral-100 font-display transition-colors duration-200">
+  <div class="relative flex h-screen w-full overflow-hidden">
+    <!-- Sidebar -->
+    <aside
+      class="flex w-64 flex-col border-r border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-[#1a120b] transition-all">
+      <div class="flex h-16 items-center px-6 border-b border-[#f4ede7] dark:border-neutral-700">
+        <div class="flex flex-col">
+          <h1 class="text-neutral-800 dark:text-white text-lg font-bold leading-normal">Gourmetify</h1>
+          <p class="text-primary text-xs font-medium leading-normal tracking-wide">ADMIN PANEL</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 p-4">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+          href="Dashboard.html">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary transition-colors"
+          href="#">
+          <span class="material-symbols-outlined text-[20px] filled">inventory_2</span>
+          <span class="text-sm font-medium">Products</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+          href="Orders/Orders.html">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="text-sm font-medium">Orders</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+          href="#">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span class="text-sm font-medium">Customers</span>
+        </a>
+        <div class="h-px bg-[#f4ede7] dark:bg-neutral-700 my-2"></div>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+          href="Settings - Payments.html">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content -->
+    <div class="flex flex-1 flex-col h-full overflow-hidden">
+      <!-- Top Header -->
+      <header
+        class="flex h-16 items-center justify-between border-b border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-[#1a120b] px-8">
+        <div class="flex items-center gap-4">
+          <h2 class="text-neutral-800 dark:text-white text-lg font-bold">Products</h2>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="relative w-64">
+            <span
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 material-symbols-outlined text-[20px]">search</span>
+            <input
+              class="w-full rounded-lg bg-[#f4ede7] dark:bg-neutral-800 border-none pl-10 py-2 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:ring-2 focus:ring-primary/50"
+              placeholder="Search..." type="text" />
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              class="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#f4ede7] dark:bg-neutral-800 text-neutral-800 dark:text-white hover:bg-neutral-200 transition-colors">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+              <span
+                class="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary ring-2 ring-white dark:ring-neutral-900"></span>
+            </button>
+            <div class="h-10 w-10 rounded-full bg-cover bg-center ring-2 ring-[#f4ede7] dark:ring-neutral-700"
+              data-alt="Admin User Profile"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFBYkh9X0y8pAl3Z8otsqcEiSh6WaDRGQ92GvcnZtzkzvqHswfiok1JFZFYoJMh1kJCcCxruOw9GhFa0tUgHACnBsrKsEIuwnkNUMRjZL-YH4bxebXVkEmIVSNjP03Xri_4RQtTWt13ZiabNr-J1vMlkbxV1r7fC7lLLDlQe0CBrsUOcQ3r76NChmKQX7icJJ-KegOssdKba-rAGq9NvVr7f8J7x6MvP1qWn1ICKav9ljZMN5xj7SNs_JD95uEObB842s6MZ-33q8");'>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Scrollable Page Content -->
+      <main class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+        <div class="mx-auto max-w-7xl flex flex-col gap-6">
+          <!-- Page Heading & Actions -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-3xl font-bold text-neutral-800 dark:text-white tracking-tight">Product Management</h1>
+              <p class="text-neutral-500 dark:text-neutral-400 mt-1">Manage your gourmet catalog and pricing.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors shadow-sm text-sm font-medium">
+                <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+                Upload Image (Drive)
+              </button>
+              <button
+                class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white hover:bg-orange-600 transition-colors shadow-sm text-sm font-medium">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Add New Product
+              </button>
+            </div>
+          </div>
+          <!-- Filters & Search Toolbar -->
+          <div
+            class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white dark:bg-[#1a120b] p-2 rounded-xl shadow-sm border border-[#f4ede7] dark:border-neutral-700">
+            <div class="flex gap-2 p-1 overflow-x-auto no-scrollbar max-w-full">
+              <button class="px-4 py-1.5 rounded-lg bg-primary text-white text-sm font-medium whitespace-nowrap">All
+                Products</button>
+              <button
+                class="px-4 py-1.5 rounded-lg bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 text-sm font-medium whitespace-nowrap transition-colors">Main
+                Courses</button>
+              <button
+                class="px-4 py-1.5 rounded-lg bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 text-sm font-medium whitespace-nowrap transition-colors">Appetizers</button>
+              <button
+                class="px-4 py-1.5 rounded-lg bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 text-sm font-medium whitespace-nowrap transition-colors">Desserts</button>
+              <button
+                class="px-4 py-1.5 rounded-lg bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 text-sm font-medium whitespace-nowrap transition-colors">Beverages</button>
+            </div>
+            <div class="relative w-full sm:w-64 pr-1">
+              <span
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 material-symbols-outlined text-[18px]">filter_list</span>
+              <select
+                class="w-full pl-9 pr-8 py-2 bg-neutral-50 dark:bg-neutral-800 border-none rounded-lg text-sm text-neutral-700 dark:text-neutral-300 focus:ring-1 focus:ring-primary cursor-pointer appearance-none">
+                <option>Sort by: Newest</option>
+                <option>Sort by: Price (High-Low)</option>
+                <option>Sort by: Price (Low-High)</option>
+                <option>Status: Active</option>
+                <option>Status: Disabled</option>
+              </select>
+              <span
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 material-symbols-outlined text-[18px] pointer-events-none">expand_more</span>
+            </div>
+          </div>
+          <!-- Table -->
+          <div
+            class="w-full overflow-hidden rounded-xl border border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-[#1a120b] shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#f4ede7] dark:border-neutral-700 bg-neutral-50/50 dark:bg-neutral-800/50">
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider w-20">Image
+                    </th>
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Product Name
+                    </th>
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Category</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Price</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider text-right">
+                      Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#f4ede7] dark:divide-neutral-700">
+                  <!-- Row 1 -->
+                  <tr class="group hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="h-12 w-12 rounded-lg bg-cover bg-center shadow-sm"
+                        data-alt="Plate of gourmet ribs with sauce"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFxX3nFVKMnpczOQmEwpbdPIj2asExV5wQBSQkztOX0SANnthPFkb81dhg2vnc8yHVsQZ1_G57ktCm2N30-iwVg308mxTlACC9Q-W-lohHno2GoTm7WvVYFBIGI2MsPlNdMY25sqeEGA7vBybXQgfFI3GtMpwnJZiIHmuImxzFDd09ahVp_DVKX61Ppp5kCba4L7ujsK5a4b50ff9eTzCii2DSPAkBXon0QWdoG-P1IB2bjUFQKLcpTFApdYTEjybPMZWfMsKya-A");'>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-neutral-800 dark:text-white">Smoked BBQ Ribs</span>
+                        <span class="text-xs text-neutral-400 mt-0.5">ID: #SKU-8921</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                        Main Course
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center gap-2 group/price cursor-pointer" title="Click to edit price">
+                        <span class="text-primary font-bold text-base">$28.00</span>
+                        <span
+                          class="material-symbols-outlined text-[16px] text-neutral-300 opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                        <div
+                          class="w-11 h-6 bg-neutral-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                        </div>
+                        <span class="ml-3 text-xs font-medium text-green-600 dark:text-green-400">Active</span>
+                      </label>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-primary hover:bg-primary/5 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Row 2 -->
+                  <tr class="group hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="h-12 w-12 rounded-lg bg-cover bg-center shadow-sm"
+                        data-alt="Glass of strawberry cocktail"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAETRbG5KVVhPDbiIjsriiFYZb-BfQXwwlWLE1fetYAOAXmINyElhmKNNHFFpygNWFs5Ee11WI33xrS1PB-7heXmaolXIjjGJuXAblNSxIyLqmFQ1QvHiDH-ZjbYTFHggIth9FC-jIZIpfe20QXZMkYqGsRmNFYqT0SB62jhhnlbX67uztTJ44eiI2eHpBr4tIX3vIMJFfVvtT4yPSlF3Kdfr6q_aJ7lsdzC3HjuTcbkrJ6UsYdRvZs4YLoh8HK7bimrhIRI5HT7hg");'>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-neutral-800 dark:text-white">Berry Bliss Cocktail</span>
+                        <span class="text-xs text-neutral-400 mt-0.5">ID: #SKU-3320</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                        Beverages
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center gap-2 group/price cursor-pointer" title="Click to edit price">
+                        <span class="text-primary font-bold text-base">$12.50</span>
+                        <span
+                          class="material-symbols-outlined text-[16px] text-neutral-300 opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                        <div
+                          class="w-11 h-6 bg-neutral-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                        </div>
+                        <span class="ml-3 text-xs font-medium text-green-600 dark:text-green-400">Active</span>
+                      </label>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-primary hover:bg-primary/5 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Row 3 -->
+                  <tr class="group hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="h-12 w-12 rounded-lg bg-cover bg-center shadow-sm grayscale opacity-70"
+                        data-alt="Chocolate lava cake dessert"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBK0B48eswQ2notd05P2kn8E0DXHJnaN-GAg2QYJ3OnuJ80wMPpUDRZTjVrOmKa7qpQShrQJpVerdaEmVrT1kJ2jeVp-odn97kTc_MRYv7wFYkTNU97gAqIujJU2FvdJZVexzP3jMQLJqA7PiYgnWNjppiW7s4gHUxUZTnxX8irxYS1E3Q26d6VL6Wg-YlyqEIU8iF0dL2RhJW9pFR4VVOOsTUxA12_O7FoeRfeadWRdJNN-c_jClibhmwo25HJRNXPIVF2gPfSE7o");'>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-neutral-500 dark:text-neutral-400">Chocolate Lava
+                          Cake</span>
+                        <span class="text-xs text-neutral-400 mt-0.5">ID: #SKU-1002</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-500 dark:text-neutral-500">
+                        Dessert
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center gap-2 group/price cursor-pointer" title="Click to edit price">
+                        <span class="text-neutral-400 font-bold text-base">$9.00</span>
+                        <span
+                          class="material-symbols-outlined text-[16px] text-neutral-300 opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input class="sr-only peer" type="checkbox" value="" />
+                        <div
+                          class="w-11 h-6 bg-neutral-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                        </div>
+                        <span class="ml-3 text-xs font-medium text-neutral-400">Disabled</span>
+                      </label>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-primary hover:bg-primary/5 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Row 4 -->
+                  <tr class="group hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="h-12 w-12 rounded-lg bg-cover bg-center shadow-sm"
+                        data-alt="Avocado and egg salad bowl"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1mTB0YIQW6GhBbHc-bTWF4yy106QgZ3sIrDVteRdyT02VawsoGrMHO1z7MpRV1GePL8lL-ReNwGxedgiAyX8204ibXusjlYYV3DHzbRCWJ3UkasYWeEjNRcOI__pwAmSMahgFW9ty_8ggXJYhiYIhMM_KKhqo2Ug9d0P8lQoZ9bN8sTXITGZNJorYBEHQ4QaFyZ-dLC0qnZG5qKWij3NuXrd7Qeasio-YrSGu8XRe9pduCz4yqDbeEHQZybe2ydLXu4Z40fYT8Qs");'>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-neutral-800 dark:text-white">Avocado Green Bowl</span>
+                        <span class="text-xs text-neutral-400 mt-0.5">ID: #SKU-4122</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                        Appetizer
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center gap-2 group/price cursor-pointer" title="Click to edit price">
+                        <span class="text-primary font-bold text-base">$14.00</span>
+                        <span
+                          class="material-symbols-outlined text-[16px] text-neutral-300 opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                        <div
+                          class="w-11 h-6 bg-neutral-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                        </div>
+                        <span class="ml-3 text-xs font-medium text-green-600 dark:text-green-400">Active</span>
+                      </label>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-primary hover:bg-primary/5 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Row 5 -->
+                  <tr class="group hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="h-12 w-12 rounded-lg bg-cover bg-center shadow-sm"
+                        data-alt="Plate of fresh pasta with tomato sauce"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCh5ThYHBd7L68YX2VJKrsBbT9QSI0ri_fspIBroJe82wz8l0zlLIvuOCl6eOZBhhio8O10z95rlE6ZbXLc9y2xoIldgXbCS2_6lWq58s_tZ4n0wvpMzdGSb_D-mE-M-RPwhAmQMwDehUd_rIbe8-tkBr2xnG4VPmLq5lhcV2-NHd2fr1M0Ar4goZymABfAJn2yiNUJKK7DXYvYT8zTqOwfpr3BVgt5J7QsJK5F586G1rn4M0lg-PpHnKLBS637SiIZa0Td5QHcAuA");'>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-neutral-800 dark:text-white">Truffle Pasta</span>
+                        <span class="text-xs text-neutral-400 mt-0.5">ID: #SKU-9901</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                        Main Course
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center gap-2 group/price cursor-pointer" title="Click to edit price">
+                        <span class="text-primary font-bold text-base">$22.00</span>
+                        <span
+                          class="material-symbols-outlined text-[16px] text-neutral-300 opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <label class="relative inline-flex items-center cursor-pointer">
+                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                        <div
+                          class="w-11 h-6 bg-neutral-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
+                        </div>
+                        <span class="ml-3 text-xs font-medium text-green-600 dark:text-green-400">Active</span>
+                      </label>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-primary hover:bg-primary/5 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button
+                          class="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                          <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div class="flex items-center justify-between border-t border-[#f4ede7] dark:border-neutral-700 px-6 py-4">
+              <span class="text-sm text-neutral-500 dark:text-neutral-400">Showing 1-5 of 45 products</span>
+              <div class="flex gap-2">
+                <button
+                  class="flex items-center justify-center rounded-lg border border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700 disabled:opacity-50"
+                  disabled="">Previous</button>
+                <button
+                  class="flex items-center justify-center rounded-lg border border-[#f4ede7] dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

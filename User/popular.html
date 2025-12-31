@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gourmetify - Most Popular</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27c0d",
+                        "background-light": "#ffffff", /* Ensuring strict white/clean look */
+                        "background-dark": "#221910",
+                        "surface-light": "#fcfaf8",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Work Sans", "Noto Sans", sans-serif;
+        }
+
+        /* Custom scrollbar for filter overflow on mobile */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-surface-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header
+        class="bg-background-light dark:bg-background-dark border-b border-gray-100 dark:border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a class="flex items-center gap-2 cursor-pointer group" href="index.html">
+                    <div class="w-8 h-8 flex items-center justify-center bg-primary rounded-lg text-white">
+                        <span class="material-symbols-outlined">restaurant</span>
+                    </div>
+                    <span
+                        class="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">Gourmetify</span>
+                </a>
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium text-primary" href="index.html">Home</a> <!-- Active State -->
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="Product Listing.html">Shop</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="Info/About.html">About</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="Info/Get Help.html">Contact</a>
+                </nav>
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <div
+                        class="hidden sm:flex items-center bg-gray-50 dark:bg-gray-800 rounded-full px-4 py-1.5 border border-transparent focus-within:border-primary transition-colors w-64">
+                        <span class="material-symbols-outlined text-gray-400 text-[20px]">search</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-sm w-full py-1 text-gray-800 dark:text-gray-200 placeholder-gray-400"
+                            placeholder="Search gourmet..." type="text" />
+                    </div>
+                    <button class="relative p-2 text-gray-600 hover:text-primary transition-colors dark:text-gray-300">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span
+                            class="absolute top-1 right-0 w-2.5 h-2.5 bg-primary rounded-full border-2 border-white dark:border-background-dark"></span>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-primary transition-colors dark:text-gray-300">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow flex flex-col items-center w-full">
+        <!-- Page Heading -->
+        <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="flex flex-col gap-4">
+                <div class="space-y-2">
+                    <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-gray-900 dark:text-white">Most
+                        Popular</h1>
+                    <p class="text-gray-500 text-lg dark:text-gray-400">Our most loved imported products from around the
+                        world.</p>
+                </div>
+                <div class="w-20 h-1 bg-primary rounded-full"></div>
+            </div>
+        </div>
+        <!-- Sticky Filter Bar -->
+        <div
+            class="sticky top-16 z-40 w-full bg-white/95 dark:bg-background-dark/95 backdrop-blur-sm border-y border-gray-100 dark:border-gray-800 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <!-- Filters List -->
+                    <div class="flex items-center gap-3 overflow-x-auto hide-scrollbar pb-1 sm:pb-0 w-full md:w-auto">
+                        <!-- Active Filter -->
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-sm font-medium text-primary whitespace-nowrap transition-colors hover:bg-primary/20">
+                            Category: Oils &amp; Vinegars
+                            <span class="material-symbols-outlined text-[18px]">close</span>
+                        </button>
+                        <!-- Inactive Filters -->
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary whitespace-nowrap transition-colors group">
+                            Price Range
+                            <span
+                                class="material-symbols-outlined text-[18px] text-gray-400 group-hover:text-primary">expand_more</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary whitespace-nowrap transition-colors group">
+                            Dietary
+                            <span
+                                class="material-symbols-outlined text-[18px] text-gray-400 group-hover:text-primary">expand_more</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary whitespace-nowrap transition-colors group">
+                            Brand
+                            <span
+                                class="material-symbols-outlined text-[18px] text-gray-400 group-hover:text-primary">expand_more</span>
+                        </button>
+                    </div>
+                    <!-- Sort -->
+                    <div class="hidden md:flex items-center gap-2">
+                        <span class="text-sm text-gray-500">Sort by:</span>
+                        <button
+                            class="flex items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-primary transition-colors">
+                            Best Selling
+                            <span class="material-symbols-outlined text-[20px]">sort</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Product Grid -->
+        <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Product Card 1 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <!-- Stock Badge -->
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <!-- Fav Button -->
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Close up of a bottle of truffle oil with cork stopper"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-UHotDVhCSsaZjQn7XZLF7LRAmgyszDQs_agzZbSMZ7n74hbKVNxNrY82q-Oevsd-oEHuZrwVi3kRE51OU84TYJyspkuDU-qfgnJ4-pom87IUZoqEgRRzyXuQaQeI01EOYKRUsqAWfeLv_RppYAzv5vtmw_j-XrKWuPO7fDMhyNekkKj8RCFCeMw8qp50HuIWi-X75IsFHs7uEZ5vu_7o-A5FD76wY2gmaTbTlJnpNHT2CKc4grl6KG5Mbjaod30HBl-178y6-sQ');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Tuscany Estates</div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">White Truffle Infused Oil</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span
+                                class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star_half</span>
+                            <span class="text-xs text-gray-400 ml-1">(128)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$24.99</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 2 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Dark aged balsamic vinegar being poured into a spoon"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1xP77-f7pkXyp4Y8blThWOTts_YEuePKdbR0ZrltCZL7e2_YgLxkceP_2kPEMHqI77vPpm6iv0qOYEnkjHb-9S2BnCylFDMmhzZYDxZtg-OjGZkjL79iUdGHzR5B1hwcs8EwP3cOXOpJSsx0AXCt5aFiNgRzBr7AzAuL22oaZ_kq3cOs_8I4eU9umc5OR2UNGtPiOVVxx0a08NAHe7jbTAB4Qby0aAyplhNg5lLtMIHfG2yPD7OrxqlzqFr9Cjlz1U_Ht0l_vwFU');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Modena Gold</div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Aged Balsamic Vinegar</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-gray-300 text-[16px]">star</span>
+                            <span class="text-xs text-gray-400 ml-1">(84)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$32.50</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 3 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Red saffron threads in a small glass jar on wooden table"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEdiSAraGFHUjF9KNcOG3MlinlzwM6aPH_RdHciRPqwvfy2JST2F5YewC3FYBsiqWsn5Jdx6b7wYGprgjudBIgJLs8RthpQpl7tyo5fNJBgaUQiT5s1rYXzHfAChE9pGSZlorz4SIiyez6CGUf9WHP2Hle2MyOWxGhN6gLy_xkmWTHVW8e2-cQKQBqDPDDxXPKTkrXbWWwXPmCIyxBc5wGrSROM291YFfPFDEjY2t5OofX17OqRONtzt91Gq0mC900mGNUVTp8lNk');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Persian Spice Co.
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Premium Saffron Threads</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="text-xs text-gray-400 ml-1">(312)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$45.00</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 4 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <!-- Only 3 left badge -->
+                        <div
+                            class="absolute top-3 left-3 bg-primary text-white px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <span class="material-symbols-outlined text-[12px]">local_fire_department</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wide">Low Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Jar of golden manuka honey with honey dipper"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDpcfzaaN5tzwL8oaHmdYzlBm94pXZudVnfdXp4m5u1FP1eMk5i0dzoOOiL9rnS_fph7rFrHYt_NKdXqIK51os7lIbUXcKgbmxLzRYjZDgwdIXiJVwwcPrlENlVr_7LJzXNwlxL1Ohg3ckSuKunYhu_T1DDkPFs69l8MiusNEl4sWmxJlUdEjMoUICU2DSNxmGxGSphcQdxiFkhoxmAFAwkTbBPtqoNT5JJUTcA2RzR4aETvaMV89Utw8FTD3ZIOtCvkqUpT1gzB8M');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">New Zealand Pure
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Raw Manuka Honey UMF 15+</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span
+                                class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star_half</span>
+                            <span class="text-xs text-gray-400 ml-1">(96)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$89.99</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 5 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <!-- Stock Badge -->
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <!-- Fav Button -->
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="High quality smoked paprika powder in a bowl"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjBMe0MWGny2G8xIX2vjlODV0G73giGsBpL7Q3n0anFA2MCkdRdHqLaAX1nT6njie9H39_VJHyn_UWbLqcMN9f41nTxHxJN2_684ykzruwlYv9imtj0WzOymqQdLyZ1eQRP1voa985Ev3YPzw0r3GXpzZju2DGmOwskZCH88i29roqLkO7IdXnHze-R9I0C7Je1ZoBIh_9-yG-ctO_3_CCxCZwSPkcDS__ullk4Zk4qLmbmynsqvJRcku4CmyMjAy5DDG2KMFAJHI');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">La Vera</div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Smoked Paprika</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span
+                                class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star_half</span>
+                            <span class="text-xs text-gray-400 ml-1">(45)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$12.50</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 6 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Artisanal raw pasta nests on a floury surface"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOqfevtJhcuhHrft9Y1UJ69FqpO0qV7jx3FXj2YUtTvc8AeaHJj_j1342VWs7T4juX66HbkBhUJd10HdM48EW9KryDnOUfjDxDFOYGk_Abv459yN5Mfibnt4FWwDxSz-eWsVZBEWZG0hX94cGqYcUPapPizi86o7YSL0C5NCnpYgXuGw6koBapfl-nfsOMizCDvxOZO9fBosSyG0N8Pi00wW3SSKgyy3FYOvuqUJmTA3-r5dNqdhQr-DNzyKmn0JQUcf62t5Ac4mI');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Napoli Tradizionale
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Artisan Tagliatelle</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-gray-300 text-[16px]">star</span>
+                            <span class="text-xs text-gray-400 ml-1">(210)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$8.99</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 7 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Black olive tapenade spread on a piece of bread"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBotbwncCUyzjG1l8R2nuszaOYwJhrwpUWsTvBD80Tovw_9yDVnLPg1rKiQ5YtQkUGJDIS7x1p4nKIeDksZiSc6clMvTNZLjroIA53xPwxbC_WV3jdbZ8E8bVsvAK_KMw_7h1Cp0eMjkWRMulrFcX4fWXAy8II7dtETJx2CkVq6XFe9YZ36DycnJDVdOh1YfAYRBYjEFJ5TA_2Y7RDKOxFiD2ziXrdD3jAb-DYxehTnMyH6aiVMOLFIogc5_ulkF7OJnpVV06Z7-iI');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Provence Delights
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Black Olive Tapenade</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="text-xs text-gray-400 ml-1">(56)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$15.75</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 8 -->
+                <div
+                    class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-full flex items-center gap-1.5 shadow-sm z-10">
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] font-bold text-gray-800 uppercase tracking-wide">In Stock</span>
+                        </div>
+                        <button
+                            class="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors z-10 opacity-0 group-hover:opacity-100">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                            data-alt="Vanilla bean pods bundled together"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhXqlSYOMTcpEc2i0oY7660TFr0aUFYdx1N4z5uJNq-ucaFBa84tBkd5a4H9PgaoNszkl-ssQbiR3JLhbboMoWzL-lkepo2iYfafvcLzA7EfEBp9_hR3bLVCPt_GS_hm9s2xTXKX5P65qcC8iwGWgSFgI2QggwHVT18nO8RWKl7dhKruvkJ4n9IVRUa6kSkUiOSkBfLuBP71mCA-cpEvwof9vfEiMynuduonQKs_7TX_XKde16ixy-sN7DQgBjIpq8Nm-dk8FdPPw');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">Madagascar Gold</div>
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                            <a href="Product Details.html">Bourbon Vanilla Beans</a>
+                        </h3>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                            <span
+                                class="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star_half</span>
+                            <span class="text-xs text-gray-400 ml-1">(442)</span>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="text-xl font-bold text-primary">$38.99</span>
+                            <button
+                                class="bg-primary hover:bg-orange-600 text-white p-2.5 rounded-lg transition-colors flex items-center justify-center shadow-md shadow-primary/30">
+                                <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <div class="flex justify-center mt-16">
+                <button
+                    class="bg-white hover:bg-primary text-primary hover:text-white border-2 border-primary font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-sm hover:shadow-lg flex items-center gap-2">
+                    Load More Products
+                    <span class="material-symbols-outlined text-[20px]">refresh</span>
+                </button>
+            </div>
+        </div>
+        <!-- Trust Strip -->
+        <div class="w-full bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100 dark:divide-gray-700">
+                    <div class="flex flex-col items-center gap-3 p-4">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary mb-1">
+                            <span class="material-symbols-outlined text-[28px]">verified</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">100% Authentic</h4>
+                        <p class="text-sm text-gray-500 max-w-xs">Sourced directly from artisanal producers worldwide.
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-center gap-3 p-4">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary mb-1">
+                            <span class="material-symbols-outlined text-[28px]">lock</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Secure Payments</h4>
+                        <p class="text-sm text-gray-500 max-w-xs">Encrypted transactions for complete peace of mind.</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-3 p-4">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary mb-1">
+                            <span class="material-symbols-outlined text-[28px]">local_shipping</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Fast Delivery</h4>
+                        <p class="text-sm text-gray-500 max-w-xs">Expedited shipping options to keep your products
+                            fresh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 flex items-center justify-center bg-primary rounded text-white text-[10px]">
+                        <span class="material-symbols-outlined text-[14px]">restaurant</span>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Gourmetify</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a class="text-sm text-gray-500 hover:text-primary transition-colors"
+                        href="Info/Privacy.html">Privacy Policy</a>
+                    <a class="text-sm text-gray-500 hover:text-primary transition-colors" href="Info/Terms.html">Terms
+                        of Service</a>
+                    <a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Returns</a>
+                    <a class="text-sm text-gray-500 hover:text-primary transition-colors"
+                        href="Info/Get Help.html">FAQ</a>
+                </div>
+                <div class="text-sm text-gray-400">
+                    © 2023 Gourmetify Inc.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
